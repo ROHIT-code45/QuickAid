@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickAid | 24/7 Ambulance Booking &amp; Emergency Help</title>
+  <meta name="description" content="QuickAid helps you book an ambulance quickly with simple steps, live tracking, nearby hospitals, and 24/7 emergency phone support." />
+
+  <!-- Readable Healthcare Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS (OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top 24/7 Helpline Strip -->
+  <div class="top-alert-bar" role="region" aria-label="24/7 Emergency Helpline">
+    <div class="container top-alert-inner">
+      <div class="top-alert-status">
+        <span><strong>24/7 Ambulance Support:</strong> Fast medical help whenever you need it</span>
+      </div>
+      <div class="top-alert-actions">
+        <span>Emergency Call: <a href="tel:108">108</a></span>
+        <span class="divider" aria-hidden="true">|</span>
+        <span>National Helpline: <a href="tel:112">112</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <!-- QuickAid Logo -->
+      <a href="#home" class="brand" aria-label="QuickAid Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="#DC2626" />
+            <path d="M17 9H23V17H31V23H23V31H17V23H9V17H17V9Z" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Quick<span>Aid</span></span>
+          <span class="brand-tagline">24/7 Ambulance Service</span>
+        </span>
+      </a>
+
+      <!-- Clean Navigation Links -->
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#booking" class="nav-link">Book Ambulance</a></li>
+          <li><a href="#how-it-works" class="nav-link">How to Book</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#hospitals" class="nav-link">Hospitals</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-mobile-cta">
+          <button type="button" class="btn btn-primary btn-lg btn-full open-booking-modal-btn">🚑 Book Ambulance</button>
+        </div>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="nav-actions">
+        <a href="tel:108" class="helpline-pill" aria-label="Call Emergency Helpline 108">
+          <span aria-hidden="true">📞</span>
+          <span>Call 108</span>
+        </a>
+        <button type="button" class="btn btn-primary nav-cta open-booking-modal-btn">Book Ambulance</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mainNav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO / WELCOME SECTION -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span aria-hidden="true">🏥</span>
+            <span>Trusted 24/7 Emergency Medical Care</span>
+          </div>
+
+          <h1 class="hero-title">
+            Fast, Safe <span class="text-red">Ambulance Help</span> Right to Your Door
+          </h1>
+
+          <p class="hero-subtitle">
+            Need an ambulance right away? Book in under a minute with simple steps, view nearby hospitals, and track your ambulance arrival easily.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-xl open-booking-modal-btn" id="heroBookBtn">
+              <span aria-hidden="true">🚑</span>
+              BOOK AMBULANCE
+            </button>
+            <button type="button" class="btn btn-outline-red btn-xl" id="heroSosBtn">
+              <span aria-hidden="true">🆘</span>
+              Emergency Help
+            </button>
+          </div>
+
+          <div class="hero-highlights" aria-label="Why Choose QuickAid">
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">⏱️</span>
+              <div>
+                <strong>8–10 Mins</strong>
+                <span>Average pickup time</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">🩺</span>
+              <div>
+                <strong>Trained Staff</strong>
+                <span>Certified medical crew</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">📍</span>
+              <div>
+                <strong>Easy Tracking</strong>
+                <span>Live status &amp; map view</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simple Reassuring Care Card -->
+        <div class="hero-visual">
+          <div class="care-summary-card">
+            <div class="care-card-header">
+              <span class="care-status-pill">● Ready 24 Hours a Day</span>
+              <span class="care-time">Under 1 Min to Book</span>
+            </div>
+
+            <h2>Need Help Right Now?</h2>
+            <p class="care-card-intro">
+              Follow these 3 simple steps or call our emergency helpline directly:
+            </p>
+
+            <ul class="care-quick-steps">
+              <li>
+                <span class="care-step-num">1</span>
+                <span>Enter your name, phone number, and pickup address.</span>
+              </li>
+              <li>
+                <span class="care-step-num">2</span>
+                <span>Choose a nearby hospital and tap <strong>Confirm Booking</strong>.</span>
+              </li>
+              <li>
+                <span class="care-step-num">3</span>
+                <span>View your Booking ID, arrival time, and track your ambulance.</span>
+              </li>
+            </ul>
+
+            <div class="care-card-footer">
+              <a href="tel:108" class="btn btn-soft-red btn-lg btn-full">
+                📞 Call Emergency Helpline (108)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW TO BOOK INSTRUCTIONS -->
+    <section class="section section-tinted" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Simple Guide</span>
+          <h2 class="section-title">How to Book an Ambulance</h2>
+          <p class="section-subtitle">
+            We keep everything clear and stress-free so anyone can request medical help quickly.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Fill Simple Details</h3>
+            <p>Type the patient name, phone number, pickup address, and hospital name.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Confirm Booking</h3>
+            <p>Click the large red Confirm Booking button to receive your Booking ID right away.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Track Ambulance</h3>
+            <p>Check your User Dashboard for status, arrival time, and tap Track Ambulance.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">4</span>
+            <h3>Safe Hospital Drop</h3>
+            <p>Our medical team cares for the patient and takes them safely to the hospital.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOOKING EXPERIENCE & USER DASHBOARD -->
+    <section class="section booking-section" id="booking">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Quick Booking</span>
+          <h2 class="section-title">Book an Ambulance</h2>
+          <p class="section-subtitle">
+            Fill in the essential details below. Fields marked with * are required.
+          </p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Left: Simple Booking Form & Confirmation Screen -->
+          <div class="booking-card">
+            <!-- Fast Emergency Help Strip -->
+            <div class="sos-box">
+              <div class="sos-text">
+                <h3>In a Sudden Emergency?</h3>
+                <p>Tap Emergency Help to create an urgent request with your current location.</p>
+              </div>
+              <button type="button" class="btn-sos" id="oneClickSosBtn">
+                🆘 Emergency Help
+              </button>
+            </div>
+
+            <!-- Booking Form View -->
+            <div id="bookingFormWrapper">
+              <div class="form-divider">
+                <span>enter booking details</span>
+              </div>
+
+              <form id="bookingForm" class="booking-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="patientName">Patient Name *</label>
+                    <input type="text" id="patientName" name="patientName" placeholder="Enter full name (e.g., Rahul Verma)" required />
+                    <span class="field-error" id="error-patientName" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="patientPhone">Mobile Number *</label>
+                    <input type="tel" id="patientPhone" name="patientPhone" placeholder="10-digit mobile number" required />
+                    <span class="field-error" id="error-patientPhone" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="emergencyType">Emergency Type *</label>
+                    <select id="emergencyType" name="emergencyType" required>
+                      <option value="">Select type of emergency</option>
+                      <option value="Cardiac Emergency">Heart / Chest Pain</option>
+                      <option value="Road Accident / Trauma">Accident / Injury</option>
+                      <option value="Respiratory Distress">Breathing Difficulty</option>
+                      <option value="Stroke / Neurological">Sudden Weakness / Stroke</option>
+                      <option value="Maternity / Neonatal">Pregnancy / Baby Care</option>
+                      <option value="Medical Transfer">Hospital Transfer (Non-Emergency)</option>
+                      <option value="Other Emergency">Other Medical Need</option>
+                    </select>
+                    <span class="field-error" id="error-emergencyType" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="patientCount">Number of Patients *</label>
+                    <input type="number" id="patientCount" name="patientCount" min="1" max="10" value="1" placeholder="1" required />
+                    <span class="field-error" id="error-patientCount" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Ambulance Type</label>
+                  <div class="ambulance-type-grid" role="radiogroup" aria-label="Ambulance Type">
+                    <label class="type-option active">
+                      <input type="radio" name="ambulanceType" value="BLS" checked />
+                      <span class="type-title">Standard</span>
+                      <span class="type-desc">Oxygen &amp; First Aid</span>
+                    </label>
+                    <label class="type-option">
+                      <input type="radio" name="ambulanceType" value="ALS" />
+                      <span class="type-title">ICU Ambulance</span>
+                      <span class="type-desc">Critical Care</span>
+                    </label>
+                    <label class="type-option">
+                      <input type="radio" name="ambulanceType" value="Neonatal" />
+                      <span class="type-title">Baby Care</span>
+                      <span class="type-desc">Newborn Support</span>
+                    </label>
+                    <label class="type-option">
+                      <input type="radio" name="ambulanceType" value="Transport" />
+                      <span class="type-title">Patient Shift</span>
+                      <span class="type-desc">Hospital Transfer</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pickupLocation">Pickup Location *</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="pickupLocation" name="pickupLocation" placeholder="House no., street name, or nearby landmark" required />
+                    <button type="button" class="btn btn-outline-red btn-sm" id="detectGpsBtn">
+                      📍 Use My Location
+                    </button>
+                  </div>
+                  <span class="field-error" id="error-pickupLocation" aria-live="polite"></span>
+                  <small class="helper-text" id="gpsStatusText">You can type your address or tap "Use My Location".</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="destinationHospital">Destination Hospital *</label>
+                  <select id="destinationHospital" name="destinationHospital" required>
+                    <option value="">Choose a hospital</option>
+                    <option value="Nearest Available Emergency ER">Nearest Available Hospital (Recommended)</option>
+                    <option value="City Heart & Trauma Institute">City Heart &amp; Trauma Institute</option>
+                    <option value="Apollo Care Multispecialty Hospital">Apollo Care Multispecialty Hospital</option>
+                    <option value="Metro LifeLine Emergency Center">Metro LifeLine Emergency Center</option>
+                    <option value="St. Jude Children & General Hospital">St. Jude Children &amp; General Hospital</option>
+                  </select>
+                  <span class="field-error" id="error-destinationHospital" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="emergencyNote">Additional Message *</label>
+                  <textarea id="emergencyNote" name="additionalMessage" rows="2" placeholder="Helpful note for the driver (e.g., 2nd floor, near main gate, patient condition)" required></textarea>
+                  <span class="field-error" id="error-emergencyNote" aria-live="polite"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-xl btn-full" id="bookAmbulanceSubmitBtn">
+                  ✔ Confirm Booking
+                </button>
+              </form>
+            </div>
+
+            <!-- Booking Confirmation Screen (Shown right after submission) -->
+            <div id="bookingConfirmationScreen" class="confirmation-screen hidden" aria-live="polite">
+              <div class="confirm-icon" aria-hidden="true">✔</div>
+              <h3>Ambulance Booking Confirmed!</h3>
+              <p class="confirm-lead" id="confirmScreenMessage">
+                Your ambulance request has been received and saved. Our team is reviewing it now.
+              </p>
+
+              <div class="confirm-highlight-grid">
+                <div class="confirm-highlight-box">
+                  <span>Booking ID</span>
+                  <strong id="confirmScreenBookingId">QA-000000</strong>
+                </div>
+                <div class="confirm-highlight-box">
+                  <span>Status</span>
+                  <strong id="confirmScreenStatus">Pending</strong>
+                </div>
+                <div class="confirm-highlight-box">
+                  <span>Estimated Arrival</span>
+                  <strong id="confirmScreenEta">8–10 mins</strong>
+                </div>
+              </div>
+
+              <div class="confirm-summary-box">
+                <p><strong>Patient:</strong> <span id="confirmScreenPatient">—</span></p>
+                <p><strong>Pickup Location:</strong> <span id="confirmScreenPickup">—</span></p>
+                <p><strong>Hospital:</strong> <span id="confirmScreenHospital">—</span></p>
+              </div>
+
+              <div class="confirm-screen-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="confirmTrackBtn">
+                  📍 Track Ambulance
+                </button>
+                <button type="button" class="btn btn-outline-red btn-lg" id="bookAnotherBtn">
+                  + Book Another Ambulance
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Simple User Dashboard (Booking Status Card) -->
+          <aside class="dispatch-status-card" id="dispatchStatusCard" aria-live="polite">
+            <div class="status-card-header">
+              <div>
+                <span class="status-pill waiting" id="bookingStatusBadge">No Active Booking</span>
+                <h3 id="statusCardTitle">My Booking Dashboard</h3>
+              </div>
+              <span class="booking-id" id="bookingRefId">—</span>
+            </div>
+
+            <!-- Empty Dashboard State -->
+            <div class="status-empty-state" id="statusEmptyState">
+              <div class="empty-icon" aria-hidden="true">🚑</div>
+              <h4>No Booking Selected</h4>
+              <p>
+                Once you confirm a booking, your <strong>Booking ID</strong>, <strong>Pickup Location</strong>, <strong>Ambulance Status</strong>, and <strong>Estimated Arrival Time</strong> will appear here.
+              </p>
+              <ul class="readiness-list">
+                <li>✔ Check status anytime, even if you refresh the page</li>
+                <li>✔ View estimated arrival time in one glance</li>
+                <li>✔ Tap Track Ambulance to see the route on the map</li>
+              </ul>
+            </div>
+
+            <!-- Active User Dashboard Card -->
+            <div class="status-active-state hidden" id="statusActiveState">
+              <div class="confirmation-banner hidden" id="bookingConfirmationBanner">
+                <strong>✔ Booking Saved</strong>
+                <span id="confirmationMessageText">Your booking status is Pending.</span>
+              </div>
+
+              <!-- 4 Core Dashboard Metrics -->
+              <div class="dashboard-metrics-grid">
+                <div class="dash-metric">
+                  <span class="dash-label">Booking ID</span>
+                  <strong id="summaryBookingId">—</strong>
+                </div>
+                <div class="dash-metric">
+                  <span class="dash-label">Ambulance Status</span>
+                  <strong id="summaryStatus" class="text-red">Pending</strong>
+                </div>
+                <div class="dash-metric">
+                  <span class="dash-label">Estimated Arrival Time</span>
+                  <strong id="liveEtaValue">8–10 mins</strong>
+                </div>
+                <div class="dash-metric">
+                  <span class="dash-label">Pickup Location</span>
+                  <strong id="summaryPickup">—</strong>
+                </div>
+              </div>
+
+              <!-- Easy Track Ambulance CTA -->
+              <button type="button" class="btn btn-primary btn-lg btn-full track-ambulance-btn" id="trackAmbulanceBtn">
+                📍 Track Ambulance on Map
+              </button>
+
+              <!-- Assigned Unit Info -->
+              <div class="assigned-unit-box">
+                <div>
+                  <span class="small-label">Assigned Ambulance Team</span>
+                  <h4 id="assignedUnitName">QuickAid Unit QA-104</h4>
+                  <p id="assignedDriverInfo">Driver: Rajesh Verma • +91 98100 11223</p>
+                </div>
+              </div>
+
+              <!-- Full Booking Details -->
+              <div class="booking-summary-details">
+                <p><strong>Patient Name:</strong> <span id="summaryPatient">—</span></p>
+                <p><strong>Mobile Number:</strong> <span id="summaryPhone">—</span></p>
+                <p><strong>Emergency Type:</strong> <span id="summaryEmergencyType">—</span></p>
+                <p><strong>Ambulance Type:</strong> <span id="summaryType">—</span></p>
+                <p><strong>Patients:</strong> <span id="summaryPatientCount">—</span></p>
+                <p><strong>Hospital:</strong> <span id="summaryHospital">—</span></p>
+                <p><strong>Message:</strong> <span id="summaryMessage">—</span></p>
+                <p><strong>Booked Time:</strong> <span id="summaryCreatedAt">—</span></p>
+              </div>
+
+              <div class="status-card-actions">
+                <button type="button" class="btn btn-outline-red btn-sm" id="cancelBookingBtn">Cancel &amp; Remove</button>
+                <button type="button" class="btn btn-soft-red btn-sm" id="resetBookingBtn">New Booking</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Booking History (User Dashboard History) -->
+        <div class="saved-bookings-card" id="savedBookingsCard">
+          <div class="saved-bookings-header">
+            <div>
+              <span class="section-tag">Booking History</span>
+              <h3>Your Past &amp; Current Bookings</h3>
+              <p>Select any booking to view its status or track the ambulance.</p>
+            </div>
+            <div class="saved-bookings-controls">
+              <input type="search" id="bookingLookupInput" placeholder="Search by Booking ID or Mobile..." aria-label="Search booking history" />
+              <button type="button" class="btn btn-soft-red btn-sm" id="clearAllBookingsBtn">Clear History</button>
+            </div>
+          </div>
+          <div class="saved-bookings-list" id="savedBookingsList" aria-live="polite">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES SECTION -->
+    <section class="section section-tinted" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our Services</span>
+          <h2 class="section-title">Ambulance Types for Every Need</h2>
+          <p class="section-subtitle">
+            Clean, well-equipped ambulances with caring medical staff available 24/7.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🚑</div>
+            <h3>Standard Ambulance</h3>
+            <p>For stable patients who need safe transport, oxygen support, and basic medical care.</p>
+            <ul class="service-features">
+              <li>Medical oxygen &amp; stretcher</li>
+              <li>First-aid trained staff</li>
+              <li>Quick city pickup</li>
+            </ul>
+            <button type="button" class="btn btn-outline-red btn-full select-service-btn" data-type="BLS">Choose Standard</button>
+          </article>
+
+          <article class="service-card featured">
+            <span class="featured-tag">Emergency Care</span>
+            <div class="service-icon" aria-hidden="true">❤️‍🩹</div>
+            <h3>ICU Emergency Ambulance</h3>
+            <p>Equipped with life-saving ICU machines and paramedics for serious or critical emergencies.</p>
+            <ul class="service-features">
+              <li>Ventilator &amp; heart monitor</li>
+              <li>Emergency medicines onboard</li>
+              <li>Trained emergency paramedic</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full select-service-btn" data-type="ALS">Choose ICU Unit</button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">👶</div>
+            <h3>Baby &amp; Child Care</h3>
+            <p>Gentle, temperature-controlled transport specially built for newborn babies and children.</p>
+            <ul class="service-features">
+              <li>Warm baby incubator</li>
+              <li>Child-safe medical gear</li>
+              <li>Pediatric care escort</li>
+            </ul>
+            <button type="button" class="btn btn-outline-red btn-full select-service-btn" data-type="Neonatal">Choose Baby Care</button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🏥</div>
+            <h3>Hospital Transfer</h3>
+            <p>Comfortable bed-to-bed transfer when moving a patient safely from one hospital to another.</p>
+            <ul class="service-features">
+              <li>Smooth bed-to-bed shifting</li>
+              <li>Continuous patient care</li>
+              <li>Easy advance or urgent booking</li>
+            </ul>
+            <button type="button" class="btn btn-outline-red btn-full select-service-btn" data-type="Transport">Choose Transfer</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NEARBY HOSPITALS & TRACKING MAP SECTION -->
+    <section class="section" id="hospitals">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Nearby Hospitals &amp; Map</span>
+          <h2 class="section-title">Find Nearby Hospitals &amp; Track Ambulance</h2>
+          <p class="section-subtitle">
+            Search emergency hospitals nearby, choose one for your booking, or view your ambulance route on the map.
+          </p>
+        </div>
+
+        <!-- Live Tracking Banner (Visible when user clicks Track Ambulance) -->
+        <div class="tracking-status-banner hidden" id="trackingStatusBanner" aria-live="polite">
+          <div>
+            <strong id="trackingBannerTitle">📍 Tracking Demo Route</strong>
+            <p id="trackingBannerText">Showing your selected pickup location and a simulated demo ambulance route.</p>
+          </div>
+          <button type="button" class="btn btn-soft-red btn-sm" id="closeTrackingBannerBtn">Hide Notice</button>
+        </div>
+
+        <!-- Current Location & Pickup Selector Bar -->
+        <div class="location-control-bar" id="mapLocationControls">
+          <div class="location-info-box">
+            <span class="location-badge">📍 Pickup Pin</span>
+            <div>
+              <strong id="selectedLocationDisplay">Default Demo Area (28.6139, 77.2090)</strong>
+              <p id="mapLocationStatus">
+                Tap <strong>Detect My Location</strong>, click anywhere on the map, or drag the green pin to choose your pickup point.
+              </p>
+            </div>
+          </div>
+          <div class="location-control-actions">
+            <button type="button" class="btn btn-outline-red btn-lg" id="mapDetectLocationBtn">
+              📍 Detect My Location
+            </button>
+            <button type="button" class="btn btn-primary btn-lg" id="useSelectedLocationBtn">
+              ✔ Use Selected Location in Booking Form
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Simple Filters -->
+        <div class="hospital-controls">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="hospitalSearchInput" placeholder="Search demo hospital name, area, or care type..." aria-label="Search nearby demo hospitals" />
+          </div>
+          <div class="filter-chips" role="group" aria-label="Filter hospitals">
+            <button type="button" class="chip active" data-filter="all">All Hospitals</button>
+            <button type="button" class="chip" data-filter="Trauma">Accident &amp; Trauma</button>
+            <button type="button" class="chip" data-filter="Cardiac">Heart Care</button>
+            <button type="button" class="chip" data-filter="Pediatric">Children</button>
+          </div>
+        </div>
+
+        <div class="hospital-finder-grid">
+          <!-- Left Column: Demo Hospitals + Demo Ambulance Distances -->
+          <div class="finder-left-column">
+            <div class="hospital-list" id="hospitalList" aria-live="polite">
+              <!-- Populated dynamically by script.js -->
+            </div>
+
+            <!-- Demo Ambulances & Calculated Distance Panel -->
+            <div class="demo-ambulances-card" id="demoAmbulancesPanel">
+              <div class="demo-ambulances-header">
+                <h3>🚑 Nearby Demo Ambulances (Simulated)</h3>
+                <span class="demo-disclaimer-pill">Demo Data Only</span>
+              </div>
+              <p class="demo-disclaimer-text">
+                Distances below are approximate straight-line estimates from your selected pickup location. These markers are simulated for demonstration and do not represent real or available ambulances.
+              </p>
+              <div class="demo-ambulance-list" id="demoAmbulanceList" aria-live="polite">
+                <!-- Populated dynamically by script.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- OpenStreetMap Map -->
+          <div class="map-wrapper">
+            <div id="quickaidMap" class="leaflet-map-box" aria-label="Interactive OpenStreetMap showing your location, demo hospitals, and demo ambulances"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot green"></i> Your Pickup Location (Draggable)</span>
+              <span><i class="legend-dot red"></i> Demo Hospital (Simulated)</span>
+              <span><i class="legend-dot blue"></i> Demo Ambulance (Simulated)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & EMERGENCY INFORMATION SECTION -->
+    <section class="section section-tinted" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">24/7 Support</span>
+          <h2 class="section-title">Emergency Numbers &amp; Helpful Care</h2>
+          <p class="section-subtitle">
+            Call these numbers anytime for immediate help, or read simple first-aid steps while waiting for the ambulance.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left">
+            <div class="helpline-cards">
+              <div class="helpline-card urgent">
+                <span class="helpline-badge">Free 24/7 Call</span>
+                <h3>Ambulance Helpline</h3>
+                <a href="tel:108" class="helpline-number">108</a>
+                <p>Call directly for urgent ambulance support</p>
+              </div>
+              <div class="helpline-card urgent">
+                <span class="helpline-badge">All Emergencies</span>
+                <h3>National Emergency</h3>
+                <a href="tel:112" class="helpline-number">112</a>
+                <p>Medical, Police &amp; Fire rescue</p>
+              </div>
+              <div class="helpline-card">
+                <span class="helpline-badge neutral">QuickAid Desk</span>
+                <h3>Support Helpline</h3>
+                <a href="tel:+18005550199" class="helpline-number">+1 (800) 555-0199</a>
+                <p>Questions, bookings &amp; hospital transfers</p>
+              </div>
+              <div class="helpline-card">
+                <span class="helpline-badge neutral">Medical Help</span>
+                <h3>Poison &amp; Burn Desk</h3>
+                <a href="tel:1066" class="helpline-number">1066</a>
+                <p>24/7 urgent medical advice</p>
+              </div>
+            </div>
+
+            <form id="contactForm" class="callback-form">
+              <h3>Need a Callback? Send Us a Message</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Your Name *</label>
+                  <input type="text" id="contactName" placeholder="Full Name" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactPhone">Phone Number *</label>
+                  <input type="tel" id="contactPhone" placeholder="Mobile Number" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">How Can We Help? *</label>
+                <textarea id="contactMessage" rows="3" placeholder="Write your question or planned transfer request..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+            </form>
+          </div>
+
+          <!-- Simple First-Aid Guide -->
+          <aside class="first-aid-panel">
+            <div class="first-aid-header">
+              <span class="section-tag">While You Wait</span>
+              <h3>Simple First-Aid Steps</h3>
+              <p>Tap a topic below for easy instructions while the ambulance is on the way:</p>
+            </div>
+
+            <div class="aid-tabs" role="tablist" aria-label="First Aid Topics">
+              <button type="button" class="aid-tab active" data-aid="cpr" role="tab" aria-selected="true">CPR / Heart</button>
+              <button type="button" class="aid-tab" data-aid="bleeding" role="tab" aria-selected="false">Bleeding</button>
+              <button type="button" class="aid-tab" data-aid="choking" role="tab" aria-selected="false">Choking</button>
+              <button type="button" class="aid-tab" data-aid="burns" role="tab" aria-selected="false">Burns</button>
+            </div>
+
+            <div class="aid-content" id="aidContent">
+              <!-- Populated by script.js -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand footer-logo-link">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="#DC2626" />
+              <path d="M17 9H23V17H31V23H23V31H17V23H9V17H17V9Z" fill="#FFFFFF" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name footer-brand-name">Quick<span>Aid</span></span>
+            <span class="brand-tagline footer-tagline">24/7 Ambulance Service</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Reliable, easy-to-use ambulance booking and emergency response dedicated to getting patients to care safely.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#booking">Book Ambulance</a></li>
+          <li><a href="#how-it-works">How to Book</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#hospitals">Nearby Hospitals</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ambulance Options</h4>
+        <ul>
+          <li><a href="#services">Standard Ambulance</a></li>
+          <li><a href="#services">ICU Emergency Ambulance</a></li>
+          <li><a href="#services">Baby &amp; Child Care</a></li>
+          <li><a href="#services">Hospital Transfer</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>24/7 Contact Details</h4>
+        <ul class="footer-contact-list">
+          <li><strong>Emergency Call:</strong> <a href="tel:108">108</a> / <a href="tel:112">112</a></li>
+          <li><strong>Support Desk:</strong> <a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+          <li><strong>Email:</strong> <a href="mailto:help@quickaid.health">help@quickaid.health</a></li>
+          <li><strong>Office:</strong> 420 Health Avenue, MedCity</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear">2026</span> QuickAid Ambulance Services. All rights reserved.</p>
+        <p class="footer-note">24/7 Patient Care &amp; Emergency Support</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Booking Modal (Opened by Book Ambulance buttons) -->
+  <div id="quickBookModal" class="booking-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalBookingTitle">
+    <div class="booking-modal-dialog">
+      <div class="booking-modal-header">
+        <div class="modal-title-group">
+          <span class="modal-header-icon" aria-hidden="true">🚑</span>
+          <div>
+            <h2 id="modalBookingTitle">Book an Ambulance</h2>
+            <p>Fill in the details below for immediate assistance</p>
+          </div>
+        </div>
+        <button type="button" class="booking-modal-close" id="closeBookingModalBtn" aria-label="Close booking form">&times;</button>
+      </div>
+
+      <div class="booking-modal-body">
+        <!-- Simple 5-Field Modal Form -->
+        <form id="modalBookingForm" class="booking-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalPatientName">Patient Name *</label>
+              <input type="text" id="modalPatientName" name="patientName" placeholder="Enter patient's full name" required />
+              <span class="field-error" id="error-modalPatientName" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="modalPatientPhone">Mobile Number *</label>
+              <input type="tel" id="modalPatientPhone" name="mobileNumber" placeholder="10-digit mobile number" required />
+              <span class="field-error" id="error-modalPatientPhone" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalPickupLocation">Pickup Location *</label>
+            <div class="input-with-btn">
+              <input type="text" id="modalPickupLocation" name="pickupLocation" placeholder="House no., street name, or landmark" required />
+              <button type="button" class="btn btn-outline-red btn-sm" id="modalDetectGpsBtn">
+                📍 Use My Location
+              </button>
+            </div>
+            <span class="field-error" id="error-modalPickupLocation" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalEmergencyType">Emergency Type *</label>
+              <select id="modalEmergencyType" name="emergencyType" required>
+                <option value="">Select emergency type</option>
+                <option value="Cardiac Emergency">Heart / Chest Pain</option>
+                <option value="Road Accident / Trauma">Accident / Injury</option>
+                <option value="Respiratory Distress">Breathing Difficulty</option>
+                <option value="Stroke / Neurological">Sudden Weakness / Stroke</option>
+                <option value="Maternity / Neonatal">Pregnancy / Baby Care</option>
+                <option value="Medical Transfer">Hospital Transfer</option>
+                <option value="Other Emergency">Other Medical Emergency</option>
+              </select>
+              <span class="field-error" id="error-modalEmergencyType" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="modalDestinationHospital">Destination Hospital *</label>
+              <select id="modalDestinationHospital" name="destinationHospital" required>
+                <option value="">Choose destination hospital</option>
+                <option value="Nearest Available Emergency ER">Nearest Available Hospital (Recommended)</option>
+                <option value="City Heart & Trauma Institute">City Heart &amp; Trauma Institute</option>
+                <option value="Apollo Care Multispecialty Hospital">Apollo Care Multispecialty Hospital</option>
+                <option value="Metro LifeLine Emergency Center">Metro LifeLine Emergency Center</option>
+                <option value="St. Jude Children & General Hospital">St. Jude Children &amp; General Hospital</option>
+              </select>
+              <span class="field-error" id="error-modalDestinationHospital" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-xl btn-full">
+            ✔ Confirm Booking
+          </button>
+        </form>
+
+        <!-- Modal Confirmation Screen -->
+        <div id="modalConfirmationView" class="modal-confirm-box hidden" aria-live="polite">
+          <div class="confirm-icon" aria-hidden="true">✔</div>
+          <h3>Booking Confirmed!</h3>
+          <p class="confirm-lead">
+            Your ambulance request has been saved. Our dispatch desk will assign a team shortly.
+          </p>
+
+          <div class="modal-confirm-badges">
+            <div class="confirm-highlight-box">
+              <span>Booking ID</span>
+              <strong id="modalConfirmBookingId">QA-000000</strong>
+            </div>
+            <div class="confirm-highlight-box">
+              <span>Booking Status</span>
+              <span class="status-pill pending" id="modalConfirmStatus">Pending</span>
+            </div>
+          </div>
+
+          <div class="confirm-summary-box">
+            <p><strong>Patient Name:</strong> <span id="modalConfirmPatient">—</span></p>
+            <p><strong>Mobile Number:</strong> <span id="modalConfirmPhone">—</span></p>
+            <p><strong>Pickup Location:</strong> <span id="modalConfirmPickup">—</span></p>
+            <p><strong>Emergency Type:</strong> <span id="modalConfirmEmergency">—</span></p>
+            <p><strong>Destination Hospital:</strong> <span id="modalConfirmHospital">—</span></p>
+          </div>
+
+          <div class="confirm-screen-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="modalGoDashboardBtn">
+              View Booking Status
+            </button>
+            <button type="button" class="btn btn-outline-red btn-lg" id="modalBookAnotherBtn">
+              Book Another
+            </button>
+            <button type="button" class="btn btn-soft-red btn-lg" id="modalDoneBtn">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Leaflet.js Script (OpenStreetMap) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Main Application Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
